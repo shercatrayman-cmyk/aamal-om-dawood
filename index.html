@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>اعمال ام‌داوود | ویژه روز سوم اعتکاف</title>
+  <meta name="description" content="اپلیکیشن جامع، سبک و تعاملی اعمال ام‌داوود ویژه روز سوم اعتکاف (۱۵ رجب) شامل راهنمای مستند، ۴۴ سوره کامل قرآن با ترجمه فارسی و صوت، دعای پایانی و پیگیری پیشرفت." />
+
+  <!-- فونت‌های استاندارد فارسی (Vazirmatn) و عربی قرآنی (Amiri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ۱. متغیرهای طراحی و ۴ تم رنگی (روز، شب، جگری سلطنتی، آبی فیروزه‌ای)
+       ========================================================================== */
+    :root {
+      /* تم پیش‌فرض: روز (سبز زمردی) */
+      --primary-900: #043D2E;
+      --primary-700: #066A50;
+      --primary-600: #088464;
+      --primary-100: #D3EFE4;
+      --primary-50:  #E9F7F1;
+
+      --accent-600:  #2B6D8E;
+      --accent-50:   #EAF4FA;
+
+      --gold-600:    #9F7A26;
+      --gold-500:    #C8A24B;
+      --gold-100:    #FBF5E6;
+      --gold-50:     #FEFBF4;
+
+      --bg-main:     #F5F9F7;
+      --bg-card:     #FFFFFF;
+      --bg-header:   rgba(255, 255, 255, 0.94);
+      --text-main:   #152822;
+      --text-muted:  #536B64;
+      --text-arabic: #0E221C;
+      --border-soft: #DAE8E2;
+
+      --danger:      #C0392B;
+      --danger-bg:   #FDEDEC;
+
+      --splash-bg:   linear-gradient(150deg, #044E3B 0%, #0A7B62 36%, #E6F5F0 80%, #FFFFFF 100%);
+      --splash-card: rgba(255, 255, 255, 0.95);
+      --banner-grad: linear-gradient(135deg, #055E47, #0D8568);
+      --dua-grad:    linear-gradient(135deg, #044D3A 0%, #126956 55%, #8F6F28 100%);
+      --done-bg:     linear-gradient(to left, #F1FBF6, #FFFFFF);
+
+      --shadow-sm:   0 2px 10px rgba(6, 106, 80, 0.06);
+      --shadow-md:   0 8px 24px rgba(6, 106, 80, 0.10);
+      --radius-sm:   10px;
+      --radius-md:   16px;
+      --radius-lg:   24px;
+      --ease:        0.22s ease;
+
+      --arabic-size: 1.72rem;
+      --persian-size: 0.96rem;
+    }
+
+    /* تم ۲: شب (تاریک آرام و خوانا) */
+    [data-theme="night"] {
+      --primary-900: #C2F0DC;
+      --primary-700: #159A78;
+      --primary-600: #1BB38D;
+      --primary-100: #1C3D34;
+      --primary-50:  #152E28;
+
+      --accent-600:  #7AC8E8;
+      --accent-50:   #142934;
+
+      --gold-600:    #E4C26F;
+      --gold-500:    #C8A24B;
+      --gold-100:    #2A2417;
+      --gold-50:     #1D1A13;
+
+      --bg-main:     #0C1614;
+      --bg-card:     #13221E;
+      --bg-header:   rgba(17, 30, 27, 0.95);
+      --text-main:   #E7F2EE;
+      --text-muted:  #9BB3AC;
+      --text-arabic: #F4FAF8;
+      --border-soft: #233B34;
+
+      --danger:      #F27D72;
+      --danger-bg:   #351A19;
+
+      --splash-bg:   linear-gradient(150deg, #061813 0%, #0D2D25 50%, #122630 100%);
+      --splash-card: rgba(19, 34, 30, 0.96);
+      --banner-grad: linear-gradient(135deg, #0A4D3B, #127058);
+      --dua-grad:    linear-gradient(135deg, #093B2E 0%, #174D41 55%, #6F541B 100%);
+      --done-bg:     linear-gradient(to left, #173029, #13221E);
+
+      --shadow-sm:   0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md:   0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    /* تم ۳: قرمز جگری سلطنتی */
+    [data-theme="burgundy"] {
+      --primary-900: #560C20;
+      --primary-700: #800F2F;
+      --primary-600: #9E1A3F;
+      --primary-100: #F5D9E0;
+      --primary-50:  #FCF0F3;
+
+      --accent-600:  #9C6E24;
+      --accent-50:   #FDF6E9;
+
+      --gold-600:    #9A7221;
+      --gold-500:    #C99D3E;
+      --gold-100:    #FBF3E0;
+      --gold-50:     #FEFAF2;
+
+      --bg-main:     #FAF5F6;
+      --bg-card:     #FFFFFF;
+      --bg-header:   rgba(255, 252, 252, 0.95);
+      --text-main:   #2C141A;
+      --text-muted:  #6F4B53;
+      --text-arabic: #220D12;
+      --border-soft: #ECD9DD;
+
+      --splash-bg:   linear-gradient(150deg, #560C20 0%, #800F2F 38%, #F8E8EC 82%, #FFFFFF 100%);
+      --splash-card: rgba(255, 255, 255, 0.95);
+      --banner-grad: linear-gradient(135deg, #680E27, #921B3D);
+      --dua-grad:    linear-gradient(135deg, #520A1E 0%, #7C1532 55%, #9B7423 100%);
+      --done-bg:     linear-gradient(to left, #FCF2F5, #FFFFFF);
+
+      --shadow-sm:   0 2px 10px rgba(128, 15, 47, 0.07);
+      --shadow-md:   0 8px 24px rgba(128, 15, 47, 0.12);
+    }
+
+    /* تم ۴: آبی فیروزه‌ای */
+    [data-theme="turquoise"] {
+      --primary-900: #05495A;
+      --primary-700: #087E99;
+      --primary-600: #0B96B5;
+      --primary-100: #CBEFF6;
+      --primary-50:  #E7F8FB;
+
+      --accent-600:  #1B6A94;
+      --accent-50:   #E8F4FA;
+
+      --gold-600:    #A67E26;
+      --gold-500:    #CCA142;
+      --gold-100:    #FBF4E3;
+      --gold-50:     #FEFBF4;
+
+      --bg-main:     #F2FAFC;
+      --bg-card:     #FFFFFF;
+      --bg-header:   rgba(250, 254, 255, 0.95);
+      --text-main:   #0F2B33;
+      --text-muted:  #496D78;
+      --text-arabic: #0A2128;
+      --border-soft: #CEE8EE;
+
+      --splash-bg:   linear-gradient(150deg, #055669 0%, #0D90AC 38%, #E4F7FA 82%, #FFFFFF 100%);
+      --splash-card: rgba(255, 255, 255, 0.95);
+      --banner-grad: linear-gradient(135deg, #076980, #1094B0);
+      --dua-grad:    linear-gradient(135deg, #054F61 0%, #0B7B94 55%, #9E7B2B 100%);
+      --done-bg:     linear-gradient(to left, #ECF9FC, #FFFFFF);
+
+      --shadow-sm:   0 2px 10px rgba(8, 126, 153, 0.07);
+      --shadow-md:   0 8px 24px rgba(8, 126, 153, 0.12);
+    }
+
+    /* ==========================================================================
+       ۲. بازنشانی و پایه‌های تایپوگرافی
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      text-align: right;
+      font-size: var(--arabic-size);
+      line-height: 2.3;
+      color: var(--text-arabic);
+      word-spacing: 2px;
+    }
+
+    .translation-text {
+      font-size: var(--persian-size);
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       ۳. صفحه آغازین معنوی (Splash / Welcome)
+       ========================================================================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: var(--splash-bg);
+      overflow-y: auto;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1'%3E%3Cpath d='M42 2L82 42L42 82L2 42Z'/%3E%3Ccircle cx='42' cy='42' r='16'/%3E%3Cpath d='M42 14L70 42L42 70L14 42Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 84px 84px;
+    }
+
+    .splash-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 450px;
+      background: var(--splash-card);
+      border: 1.5px solid rgba(200, 162, 75, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.18);
+    }
+
+    .splash-ornament {
+      width: 52px;
+      height: 52px;
+      margin: 0.35rem auto 0.6rem;
+      color: var(--gold-500);
+    }
+
+    .splash-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary-700);
+      line-height: 1.9;
+      margin-bottom: 0.45rem;
+    }
+
+    .splash-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--primary-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .splash-subtitle {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-600);
+      background: var(--accent-50);
+      border: 1px solid rgba(59, 130, 166, 0.22);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .splash-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 1.35rem;
+    }
+
+    .btn-start-lg {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--banner-grad);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 24px rgba(6, 106, 80, 0.25);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .btn-start-lg:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-start-lg:active {
+      transform: scale(0.98);
+    }
+
+    .splash-credits {
+      margin-top: 1.35rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(200, 162, 75, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    .credit-org {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-900);
+    }
+
+    .credit-author {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .credit-handle {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-weight: 700;
+      color: var(--gold-600);
+    }
+
+    /* انتخابگر ۴ تم رنگی */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .theme-switcher::-webkit-scrollbar {
+      display: none;
+    }
+
+    .theme-switcher.centered {
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      white-space: nowrap;
+      transition: all var(--ease);
+    }
+
+    .theme-chip.active {
+      background: var(--primary-700);
+      color: #FFFFFF;
+      border-color: var(--primary-700);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .dot-day       { background: #066A50; }
+    .dot-night     { background: #13221E; }
+    .dot-burgundy  { background: #800F2F; }
+    .dot-turquoise { background: #087E99; }
+
+    /* ==========================================================================
+       ۴. پوسته اصلی، هدر ثابت و نوار ناوبری پایین
+       ========================================================================== */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-bottom: 76px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.65rem 1rem 0.7rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-900);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .music-pill-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+      display: grid;
+      place-items: center;
+      transition: all var(--ease);
+    }
+
+    .music-pill-btn.active {
+      background: var(--primary-700);
+      color: #FFFFFF;
+      border-color: var(--primary-700);
+    }
+
+    .progress-pill {
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--primary-50);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-700), var(--gold-500));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem;
+      flex: 1;
+    }
+
+    .view-section {
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* نوار ناوبری پایین */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0.38rem 0.25rem calc(0.38rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.35rem 0.2rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      transition: color var(--ease), background var(--ease);
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-700);
+      background: var(--primary-50);
+    }
+
+    /* ==========================================================================
+       ۵. اجزای مشترک (کارت، دکمه، ورودی، نشان)
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 1.1rem 0 0.75rem;
+    }
+
+    .section-heading:first-child {
+      margin-top: 0.15rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-900);
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-600);
+      background: var(--accent-50);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary-700);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-600);
+    }
+
+    .btn-soft {
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+    }
+
+    .btn-accent {
+      background: var(--accent-50);
+      color: var(--accent-600);
+      border: 1px solid rgba(59, 130, 166, 0.22);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(192, 57, 43, 0.22);
+    }
+
+    /* ==========================================================================
+       ۶. تب راهنما و شمارنده‌های مقدماتی (تسبیح دیجیتال)
+       ========================================================================== */
+    .guide-card {
+      margin-bottom: 0.8rem;
+    }
+
+    .guide-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-700);
+      margin-bottom: 0.45rem;
+    }
+
+    .guide-card p, .guide-card li {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+
+    .guide-card ul, .guide-card ol {
+      padding-right: 1.25rem;
+      margin-top: 0.3rem;
+    }
+
+    .guide-note {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--gold-100);
+      border-right: 4px solid var(--gold-500);
+      font-size: 0.83rem;
+      color: var(--text-main);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .intro-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      border-right: 4px solid var(--gold-500);
+    }
+
+    .intro-card.completed {
+      border-right-color: var(--primary-700);
+      background: var(--done-bg);
+    }
+
+    .intro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .intro-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-900);
+    }
+
+    .intro-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .counter-tap-btn {
+      flex: 1;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--primary-700);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .counter-tap-btn.done {
+      background: var(--primary-100);
+      color: var(--primary-900);
+    }
+
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .counter-tap-btn.done .counter-pill {
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       ۷. تب فهرست ۴۴ سوره، جست‌وجو و فیلتر
+       ========================================================================== */
+    .search-box {
+      position: relative;
+      margin-bottom: 0.7rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 2.4rem 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--ease);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-700);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      overflow-x: auto;
+    }
+
+    .filter-chip {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-700);
+      color: #FFFFFF;
+      border-color: var(--primary-700);
+    }
+
+    .surah-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+
+    .surah-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .surah-card.completed {
+      border-color: var(--primary-600);
+      background: var(--done-bg);
+    }
+
+    .surah-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .surah-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .surah-num-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .surah-card.completed .surah-num-badge {
+      background: var(--primary-700);
+      color: #FFFFFF;
+      border-color: var(--primary-700);
+    }
+
+    .surah-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-900);
+    }
+
+    .surah-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .check-toggle {
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      background: var(--bg-card);
+      white-space: nowrap;
+    }
+
+    .check-toggle.checked {
+      background: var(--primary-50);
+      color: var(--primary-700);
+      border-color: var(--primary-700);
+    }
+
+    .surah-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       ۸. صفحه مطالعه اختصاصی سوره و پخش‌کننده صوتی
+       ========================================================================== */
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .reader-banner {
+      background: var(--banner-grad);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .reader-banner h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .reader-banner p {
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .font-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .icon-btn-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-50);
+      color: var(--primary-700);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .audio-card {
+      background: linear-gradient(to left, var(--accent-50), var(--bg-card));
+      border: 1px solid rgba(59, 130, 166, 0.25);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .audio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .audio-title {
+      font-weight: 700;
+      color: var(--accent-600);
+    }
+
+    .speed-select {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.22rem 0.45rem;
+      font-size: 0.78rem;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .audio-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-700);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .audio-skip-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .audio-range-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .audio-range {
+      width: 100%;
+      accent-color: var(--primary-700);
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .audio-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .status-msg {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--accent-600);
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+    }
+
+    .surah-bismillah {
+      font-family: 'Amiri', serif;
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary-700);
+      padding: 0.8rem;
+      margin-bottom: 0.75rem;
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--primary-100);
+    }
+
+    .ayah-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .ayah-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1rem;
+    }
+
+    .ayah-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 0.35rem;
+      border-radius: 50%;
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(200, 162, 75, 0.45);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .reader-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .reader-footer .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 2rem 1.2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--primary-100);
+      border-top-color: var(--primary-700);
+      border-radius: 50%;
+      margin: 0 auto 0.75rem;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       ۹. تب دعای پایانی ام‌داوود
+       ========================================================================== */
+    .dua-banner {
+      background: var(--dua-grad);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      border: 1.5px solid rgba(200, 162, 75, 0.55);
+    }
+
+    .dua-banner h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .dua-card {
+      background: var(--gold-50);
+      border: 1px solid rgba(200, 162, 75, 0.4);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .dua-card.sujud {
+      background: linear-gradient(to bottom, var(--gold-100), var(--bg-card));
+      border: 1.5px solid var(--gold-500);
+    }
+
+    .dua-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-600);
+      background: var(--gold-100);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    /* ==========================================================================
+       ۱۰. تب پیشرفت، تنظیمات موسیقی و مودال تأیید
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 1rem 0.7rem;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-700);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .volume-slider {
+      width: 115px;
+      accent-color: var(--primary-700);
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 24, 20, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-900);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-text {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .intro-grid { grid-template-columns: repeat(3, 1fr); }
+      .surah-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       صفحه آغازین (Splash / Welcome)
+       ======================================================================== -->
+  <section id="splash-screen" aria-label="صفحه آغازین اعمال ام‌داوود">
+    <div class="splash-pattern" aria-hidden="true"></div>
+    <div class="splash-card">
+      <!-- انتخابگر ۴ تم رنگی -->
+      <div class="theme-switcher centered" role="group" aria-label="انتخاب تم رنگی">
+        <button class="theme-chip active" data-theme-choice="day" type="button">
+          <span class="theme-dot dot-day"></span><span>روز</span>
+        </button>
+        <button class="theme-chip" data-theme-choice="night" type="button">
+          <span class="theme-dot dot-night"></span><span>شب</span>
+        </button>
+        <button class="theme-chip" data-theme-choice="burgundy" type="button">
+          <span class="theme-dot dot-burgundy"></span><span>جگری سلطنتی</span>
+        </button>
+        <button class="theme-chip" data-theme-choice="turquoise" type="button">
+          <span class="theme-dot dot-turquoise"></span><span>آبی فیروزه‌ای</span>
+        </button>
+      </div>
+
+      <svg class="splash-ornament" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 4L40 24L60 32L40 40L32 60L24 40L4 32L24 24L32 4Z" stroke="currentColor" stroke-width="2" fill="rgba(200,162,75,0.14)"/>
+        <circle cx="32" cy="32" r="8" stroke="currentColor" stroke-width="2"/>
+      </svg>
+
+      <div class="splash-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1 class="splash-title">اعمال ام‌داوود</h1>
+      <div class="splash-subtitle">ویژه روز سوم اعتکاف (پانزدهم رجب)</div>
+      <p class="splash-desc">
+        همراه آرام، دقیق و گام‌به‌گام شما برای انجام اعمال شریف ام‌داوود؛ همراه با راهنمای مستند، متن کامل ۴۴ سوره با ترجمه فارسی، پخش صوتی قرائت و ثبت خودکار پیشرفت.
+      </p>
+
+      <button id="btn-start-app" class="btn-start-lg" type="button">
+        <span>شروع اعمال</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+
+      <div class="splash-credits">
+        <div class="credit-org">اتحادیه انجمن‌های اسلامی استان قم</div>
+        <div class="credit-author">
+          <span>تولید و اثر :</span>
+          <span class="credit-handle">@mohamad_si</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       پوسته اصلی اپلیکیشن
+       ======================================================================== -->
+  <div id="app-shell">
+    <!-- هدر ثابت -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <div class="brand-title">اعمال ام‌داوود</div>
+              <div class="brand-sub">روز سوم اعتکاف • ۱۵ رجب</div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button id="btn-header-music" class="music-pill-btn active" type="button" title="روشن/خاموش کردن موسیقی پس‌زمینه" aria-label="کنترل موسیقی پس‌زمینه">
+              <svg id="icon-music-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <svg id="icon-music-off" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </button>
+            <div class="progress-pill" id="header-progress-badge">۰٪</div>
+          </div>
+        </div>
+
+        <!-- انتخاب سریع ۴ تم رنگی در هدر -->
+        <div class="theme-switcher" role="group" aria-label="تغییر تم رنگی">
+          <button class="theme-chip active" data-theme-choice="day" type="button">
+            <span class="theme-dot dot-day"></span><span>روز</span>
+          </button>
+          <button class="theme-chip" data-theme-choice="night" type="button">
+            <span class="theme-dot dot-night"></span><span>شب</span>
+          </button>
+          <button class="theme-chip" data-theme-choice="burgundy" type="button">
+            <span class="theme-dot dot-burgundy"></span><span>جگری</span>
+          </button>
+          <button class="theme-chip" data-theme-choice="turquoise" type="button">
+            <span class="theme-dot dot-turquoise"></span><span>فیروزه‌ای</span>
+          </button>
+        </div>
+
+        <div class="header-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-progress-aria">
+          <div class="header-progress-fill" id="header-progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- محتوای صفحات -->
+    <main class="main-container">
+
+      <!-- تب ۱: راهنمای انجام اعمال و مقدمات -->
+      <section id="view-guide" class="view-section hidden">
+        <div class="section-heading">
+          <h2>مقدمات و اذکار پیش از سوره‌ها</h2>
+          <span class="badge">تسبیح دیجیتال</span>
+        </div>
+        <div id="intro-list-container" class="intro-grid"></div>
+
+        <div class="section-heading">
+          <h2>راهنمای انجام اعمال ام‌داوود</h2>
+          <span class="badge">منبع: مفاتیح‌الجنان</span>
+        </div>
+
+        <article class="card guide-card">
+          <h3>اعمال ام‌داوود چیست؟</h3>
+          <p>
+            اعمال و دعای ام‌داوود از مهم‌ترین و مجرب‌ترین اعمال روز نیمه ماه رجب است که امام جعفر صادق (علیه‌السلام) آن را به مادر رضاعی خود (ام‌داوود) برای آزادی فرزندش از زندان و برآورده‌شدن حاجات مهم آموختند. شیخ طوسی در «مصباح المتهجد» و شیخ عباس قمی در «مفاتیح‌الجنان» این عمل را با سند معتبر نقل کرده‌اند.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>زمان انجام و پیش‌نیازها</h3>
+          <ul>
+            <li><strong>روزه سه روز:</strong> روزه‌گرفتن در روزهای سیزدهم، چهاردهم و پانزدهم رجب (ایام‌البیض و اعتکاف).</li>
+            <li><strong>غسل زوال:</strong> در روز پانزدهم رجب (روز سوم اعتکاف) هنگام زوال ظهر غسل انجام می‌شود.</li>
+            <li><strong>نماز ظهر و عصر:</strong> اقامه نماز ظهر و عصر با آرامش و حضور قلب در مکانی خلوت.</li>
+          </ul>
+        </article>
+
+        <article class="card guide-card">
+          <h3>ترتیب صحیح مراحل</h3>
+          <ol>
+            <li><strong>مقدمات:</strong> ۱۰۰ مرتبه سوره حمد، ۱۰۰ مرتبه سوره توحید و ۱۰ مرتبه آیة‌الکرسی.</li>
+            <li><strong>۱۴ سوره منتخب:</strong> انعام، اسراء، کهف، لقمان، یس، صافات، فصلت، شوری، دخان، فتح، واقعه، ملک، قلم و انشقاق.</li>
+            <li><strong>سوره‌های پایانی قرآن:</strong> از سوره بروج (۸۵) تا سوره ناس (۱۱۴) به ترتیب.</li>
+            <li><strong>دعای پایانی و سجده:</strong> قرائت دعای شریف ام‌داوود رو به قبله و سپس سجده و طلب حاجت.</li>
+          </ol>
+          <div class="guide-note">
+            <strong>نکته:</strong> در بخش آیة‌الکرسی، برای اطمینان بیشتر هر سه آیه (۲۵۵ تا ۲۵۷ سوره بقره) در دسترس است.
+          </div>
+        </article>
+      </section>
+
+      <!-- تب ۲: فهرست کامل ۴۴ سوره -->
+      <section id="view-surahs" class="view-section">
+        <div class="section-heading">
+          <h2>فهرست کامل ۴۴ سوره اعمال ام‌داوود</h2>
+          <span class="badge">ترتیب مفاتیح‌الجنان</span>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="surah-search-input" class="search-input" type="search" placeholder="جست‌وجوی نام یا شماره سوره (مثلاً: یاسین، ملک، ۳۶)..." aria-label="جست‌وجوی سوره" />
+        </div>
+
+        <div class="filter-bar" id="surah-filter-bar" role="tablist">
+          <button class="filter-chip active" data-filter="all" type="button">همه (۴۴)</button>
+          <button class="filter-chip" data-filter="remaining" type="button">باقی‌مانده</button>
+          <button class="filter-chip" data-filter="completed" type="button">خوانده‌شده</button>
+        </div>
+
+        <div id="surah-list-container" class="surah-grid"></div>
+      </section>
+
+      <!-- صفحه اختصاصی مطالعه هر سوره -->
+      <section id="view-reader" class="view-section hidden">
+        <div class="reader-topbar">
+          <button id="btn-back-to-surahs" class="btn btn-outline" type="button">→ بازگشت به فهرست</button>
+          <button id="btn-reader-done" class="btn btn-soft" type="button">علامت‌گذاری انجام‌شده</button>
+        </div>
+
+        <div class="reader-banner">
+          <h2 id="reader-title">سوره ...</h2>
+          <p id="reader-meta">...</p>
+        </div>
+
+        <div class="card reader-controls">
+          <div class="font-group">
+            <span>عربی:</span>
+            <button class="icon-btn-sm" data-font="ar-dec" type="button" aria-label="کوچک‌کردن فونت عربی">−</button>
+            <button class="icon-btn-sm" data-font="ar-inc" type="button" aria-label="بزرگ‌کردن فونت عربی">+</button>
+          </div>
+          <div class="font-group">
+            <span>ترجمه:</span>
+            <button class="icon-btn-sm" data-font="fa-dec" type="button" aria-label="کوچک‌کردن فونت ترجمه">−</button>
+            <button class="icon-btn-sm" data-font="fa-inc" type="button" aria-label="بزرگ‌کردن فونت ترجمه">+</button>
+          </div>
+          <button id="btn-toggle-trans" class="btn btn-soft" type="button">مخفی‌کردن ترجمه</button>
+        </div>
+
+        <!-- پخش‌کننده صوتی سوره -->
+        <div id="surah-audio-box" class="audio-card">
+          <div class="audio-head">
+            <span class="audio-title">قرائت پیوسته • مشاری راشد العفاسی</span>
+            <select id="surah-audio-speed" class="speed-select" aria-label="سرعت پخش صوت سوره">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x عادی</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+          </div>
+          <div class="audio-row">
+            <button id="btn-surah-play" class="audio-play-btn" type="button" aria-label="پخش یا توقف سوره">
+              <svg id="surah-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="surah-icon-pause" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button id="btn-surah-back10" class="audio-skip-btn" type="button" title="۱۰ ثانیه عقب">-10</button>
+            <div class="audio-range-wrap">
+              <input id="surah-audio-seek" class="audio-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="پیشرفت صوت سوره" />
+              <div class="audio-times">
+                <span id="surah-time-cur">00:00</span>
+                <span id="surah-time-rem">-00:00</span>
+              </div>
+            </div>
+            <button id="btn-surah-fwd10" class="audio-skip-btn" type="button" title="۱۰ ثانیه جلو">+10</button>
+          </div>
+          <div id="surah-audio-status" class="status-msg hidden"></div>
+        </div>
+
+        <div id="reader-content"></div>
+
+        <div class="reader-footer">
+          <button id="btn-prev-surah" class="btn btn-outline" type="button">سوره قبلی</button>
+          <button id="btn-next-surah" class="btn btn-primary" type="button">سوره بعدی</button>
+          <button id="btn-footer-back" class="btn btn-soft full-span" type="button">بازگشت به فهرست سوره‌ها</button>
+        </div>
+      </section>
+
+      <!-- تب ۳: دعای پایانی ام‌داوود -->
+      <section id="view-dua" class="view-section hidden">
+        <div class="dua-banner">
+          <h2>دعای پایانی ام‌داوود</h2>
+          <p>رو به قبله، با حضور قلب و آرامش قرائت شود</p>
+        </div>
+
+        <div class="card reader-controls">
+          <div class="font-group">
+            <span>عربی:</span>
+            <button class="icon-btn-sm" data-font="ar-dec" type="button">−</button>
+            <button class="icon-btn-sm" data-font="ar-inc" type="button">+</button>
+          </div>
+          <div class="font-group">
+            <span>ترجمه:</span>
+            <button class="icon-btn-sm" data-font="fa-dec" type="button">−</button>
+            <button class="icon-btn-sm" data-font="fa-inc" type="button">+</button>
+          </div>
+          <button id="btn-dua-done" class="btn btn-primary" type="button">علامت‌گذاری دعا به‌عنوان انجام‌شده</button>
+        </div>
+
+        <!-- پخش‌کننده صوتی محلی دعا -->
+        <div class="audio-card">
+          <div class="audio-head">
+            <span class="audio-title">پخش صوت دعای ام‌داوود (فایل محلی دستگاه)</span>
+            <select id="dua-audio-speed" class="speed-select" aria-label="سرعت پخش صوت دعا">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x عادی</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+          </div>
+          <p style="font-size: 0.79rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+            برای اطمینان از پخش بدون قطعی، می‌توانید فایل صوتی دعای ام‌داوود (MP3/OGG) را از دستگاه خود انتخاب کنید:
+          </p>
+          <label class="btn btn-accent" style="margin-bottom: 0.65rem; cursor: pointer;">
+            <span>انتخاب فایل صوتی از دستگاه</span>
+            <input id="dua-file-input" type="file" accept="audio/*" class="hidden" />
+          </label>
+
+          <div id="dua-player-controls" class="audio-row hidden">
+            <button id="btn-dua-play" class="audio-play-btn" type="button" aria-label="پخش یا توقف دعا">
+              <svg id="dua-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="dua-icon-pause" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <div class="audio-range-wrap">
+              <input id="dua-audio-seek" class="audio-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="پیشرفت صوت دعا" />
+              <div class="audio-times">
+                <span id="dua-time-cur">00:00</span>
+                <span id="dua-time-rem">-00:00</span>
+              </div>
+            </div>
+          </div>
+          <div id="dua-audio-status" class="status-msg hidden"></div>
+        </div>
+
+        <div id="dua-paragraphs-container"></div>
+      </section>
+
+      <!-- تب ۴: پیشرفت و تنظیمات -->
+      <section id="view-progress" class="view-section hidden">
+        <div class="section-heading">
+          <h2>گزارش پیشرفت اعمال</h2>
+          <span class="badge">۴۸ مرحله کل</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-box">
+            <div class="stat-val" id="stat-percent">۰٪</div>
+            <div class="stat-lbl">پیشرفت کل</div>
+          </div>
+          <div class="card stat-box">
+            <div class="stat-val" id="stat-surahs-done">۰ / ۴۴</div>
+            <div class="stat-lbl">سوره‌های خوانده‌شده</div>
+          </div>
+          <div class="card stat-box">
+            <div class="stat-val" id="stat-intro-done">۰ / ۳</div>
+            <div class="stat-lbl">مقدمات</div>
+          </div>
+          <div class="card stat-box">
+            <div class="stat-val" id="stat-dua-done">خیر</div>
+            <div class="stat-lbl">دعای پایانی</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem;">موسیقی پس‌زمینه آرامش‌بخش (بی‌کلام)</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                هنگام پخش صوت قرآن یا دعای ام‌داوود به‌طور خودکار متوقف می‌شود.
+              </div>
+              <div class="music-controls">
+                <select id="bg-music-track" class="speed-select" aria-label="انتخاب قطعه موسیقی">
+                  <option value="0">نوای آرامش ۱ (Meditation Impromptu)</option>
+                  <option value="1">نوای آرامش ۲ (Clear Air)</option>
+                </select>
+                <span style="font-size: 0.76rem; color: var(--text-muted);">صدا:</span>
+                <input id="bg-music-vol" class="volume-slider" type="range" min="0.05" max="1" step="0.05" value="0.28" aria-label="بلندی صدای موسیقی" />
+              </div>
+              <div id="bg-music-status" class="status-msg hidden"></div>
+            </div>
+            <button id="btn-bg-music-toggle" class="btn btn-primary" type="button">روشن</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem; color: var(--danger);">شروع مجدد اعمال</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                پاک‌کردن تمام پیشرفت ثبت‌شده، شمارنده‌ها و تیک سوره‌ها.
+              </div>
+            </div>
+            <button id="btn-open-reset" class="btn btn-danger" type="button">شروع مجدد</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- نوار ناوبری پایین (۴ تب اصلی) -->
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <button class="nav-btn" data-view="guide" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>راهنما</span>
+      </button>
+      <button class="nav-btn active" data-view="surahs" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <span>سوره‌ها</span>
+      </button>
+      <button class="nav-btn" data-view="dua" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L21 9L16.5 14L17.5 20L12 17L6.5 20L7.5 14L3 9L9 8L12 2Z"/></svg>
+        <span>دعای پایانی</span>
+      </button>
+      <button class="nav-btn" data-view="progress" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span>پیشرفت</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- مودال تأیید شروع مجدد -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-box">
+      <h3 id="reset-title" class="modal-title">شروع مجدد اعمال ام‌داوود</h3>
+      <p class="modal-text">آیا مطمئن هستید که می‌خواهید تمام پیشرفت ثبت‌شده، شمارنده‌های مقدمات و وضعیت سوره‌ها را پاک کنید؟</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn btn-outline" type="button">انصراف</button>
+        <button id="btn-confirm-reset" class="btn btn-danger" type="button">بله، پاک شود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       منطق برنامه (Vanilla JavaScript خالص، تمیز و بدون خطا)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         ۱. داده‌های اصیل اعمال ام‌داوود (مفاتیح‌الجنان)
+         ---------------------------------------------------------------------- */
+      const INTRO_ITEMS = [
+        { id: 'hamd',   title: 'سوره حمد (فاتحه)',   target: 100, surahKey: 1,       meta: '۱۰۰ مرتبه پس از نماز عصر' },
+        { id: 'ikhlas', title: 'سوره توحید (اخلاص)', target: 100, surahKey: 112,     meta: '۱۰۰ مرتبه' },
+        { id: 'kursi',  title: 'آیة‌الکرسی',         target: 10,  surahKey: 'kursi', meta: '۱۰ مرتبه (آیات ۲۵۵ تا ۲۵۷ بقره)' }
+      ];
+
+      const SURAHS = [
+        { number: 6,   name: 'الأنعام (انعام)',       ayahs: 165 },
+        { number: 17,  name: 'الإسراء (اسراء)',       ayahs: 111 },
+        { number: 18,  name: 'الكهف (کهف)',           ayahs: 110 },
+        { number: 31,  name: 'لقمان',                 ayahs: 34  },
+        { number: 36,  name: 'يس (یاسین)',            ayahs: 83  },
+        { number: 37,  name: 'الصافات (صافات)',       ayahs: 182 },
+        { number: 41,  name: 'فصلت (حم سجده)',        ayahs: 54  },
+        { number: 42,  name: 'الشورى (شوری)',         ayahs: 53  },
+        { number: 44,  name: 'الدخان (دخان)',         ayahs: 59  },
+        { number: 48,  name: 'الفتح (فتح)',           ayahs: 29  },
+        { number: 56,  name: 'الواقعة (واقعه)',       ayahs: 96  },
+        { number: 67,  name: 'الملك (ملک)',           ayahs: 30  },
+        { number: 68,  name: 'القلم (قلم)',           ayahs: 52  },
+        { number: 84,  name: 'الانشقاق (انشقاق)',     ayahs: 25  },
+        { number: 85,  name: 'البروج (بروج)',         ayahs: 22  },
+        { number: 86,  name: 'الطارق (طارق)',         ayahs: 17  },
+        { number: 87,  name: 'الأعلى (اعلی)',         ayahs: 19  },
+        { number: 88,  name: 'الغاشية (غاشیه)',       ayahs: 26  },
+        { number: 89,  name: 'الفجر (فجر)',           ayahs: 30  },
+        { number: 90,  name: 'البلد (بلد)',           ayahs: 20  },
+        { number: 91,  name: 'الشمس (شمس)',           ayahs: 15  },
+        { number: 92,  name: 'الليل (لیل)',           ayahs: 21  },
+        { number: 93,  name: 'الضحى (ضحی)',           ayahs: 11  },
+        { number: 94,  name: 'الشرح (انشراح)',        ayahs: 8   },
+        { number: 95,  name: 'التين (تین)',           ayahs: 8   },
+        { number: 96,  name: 'العلق (علق)',           ayahs: 19  },
+        { number: 97,  name: 'القدر (قدر)',           ayahs: 5   },
+        { number: 98,  name: 'البينة (بینه)',         ayahs: 8   },
+        { number: 99,  name: 'الزلزلة (زلزله)',       ayahs: 8   },
+        { number: 100, name: 'العاديات (عادیات)',     ayahs: 11  },
+        { number: 101, name: 'القارعة (قارعه)',       ayahs: 11  },
+        { number: 102, name: 'التكاثر (تکاثر)',       ayahs: 8   },
+        { number: 103, name: 'العصر (عصر)',           ayahs: 3   },
+        { number: 104, name: 'الهمزة (همزه)',         ayahs: 9   },
+        { number: 105, name: 'الفيل (فیل)',           ayahs: 5   },
+        { number: 106, name: 'قريش (قریش)',           ayahs: 4   },
+        { number: 107, name: 'الماعون (ماعون)',       ayahs: 7   },
+        { number: 108, name: 'الكوثر (کوثر)',         ayahs: 3   },
+        { number: 109, name: 'الكافرون (کافرون)',     ayahs: 6   },
+        { number: 110, name: 'النصر (نصر)',           ayahs: 3   },
+        { number: 111, name: 'المسد (مسد)',           ayahs: 5   },
+        { number: 112, name: 'الإخلاص (توحید)',       ayahs: 4   },
+        { number: 113, name: 'الفلق (فلق)',           ayahs: 5   },
+        { number: 114, name: 'الناس (ناس)',           ayahs: 6   }
+      ];
+
+      const DUA_PARAGRAPHS = [
+        {
+          label: 'آغاز دعا و تصدیق کلام الهی',
+          ar: 'صَدَقَ اللَّهُ الْعَظِيمُ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، ذُو الْجَلَالِ وَ الْإِكْرَامِ، الرَّحْمَنُ الرَّحِيمُ، الْحَلِيمُ الْكَرِيمُ، الَّذِي لَيْسَ كَمِثْلِهِ شَيْءٌ وَ هُوَ السَّمِيعُ الْعَلِيمُ الْبَصِيرُ الْخَبِيرُ، شَهِدَ اللَّهُ أَنَّهُ لَا إِلَهَ إِلَّا هُوَ وَ الْمَلَائِكَةُ وَ أُولُوا الْعِلْمِ قَائِماً بِالْقِسْطِ لَا إِلَهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ، وَ بَلَّغَتْ رُسُلُهُ الْكِرَامُ وَ أَنَا عَلَى ذَلِكَ مِنَ الشَّاهِدِينَ.',
+          fa: 'راست گفت خدای بزرگ، که معبودی جز او نیست، زنده و پاینده، صاحب جلال و بزرگواری، بخشنده و مهربان، بردبار و کریم، که هیچ چیز مانند او نیست و او شنوا و دانا و بینا و آگاه است. خدا گواهی داده که معبودی جز او نیست و فرشتگان و صاحبان دانش نیز گواهی داده‌اند در حالی که به عدل قیام دارد؛ معبودی جز او نیست که توانا و حکیم است. و پیامبران گرامی او رسالت را رساندند و من بر این حقیقت از گواهانم.'
+        },
+        {
+          label: 'حمد و ثنای پروردگار',
+          ar: 'اللَّهُمَّ لَكَ الْحَمْدُ وَ لَكَ الْمَجْدُ وَ لَكَ الْعِزُّ وَ لَكَ الْفَخْرُ وَ لَكَ الْقَهْرُ وَ لَكَ النِّعْمَةُ وَ لَكَ الْعَظَمَةُ وَ لَكَ الرَّحْمَةُ وَ لَكَ الْمَهَابَةُ وَ لَكَ السُّلْطَانُ وَ لَكَ الْبَهَاءُ وَ لَكَ الامْتِنَانُ وَ لَكَ التَّسْبِيحُ وَ لَكَ التَّقْدِيسُ وَ لَكَ التَّهْلِيلُ وَ لَكَ التَّكْبِيرُ وَ لَكَ مَا يُرَى وَ لَكَ مَا لَا يُرَى وَ لَكَ مَا فَوْقَ السَّمَاوَاتِ الْعُلَى وَ لَكَ مَا تَحْتَ الثَّرَى وَ لَكَ الْأَرَضُونَ السُّفْلَى وَ لَكَ الْآخِرَةُ وَ الْأُولَى.',
+          fa: 'خدایا ستایش از آن توست، و بزرگواری، عزت، فخر، چیرگی، نعمت، عظمت، رحمت، شکوه، پادشاهی، زیبایی، بخشش، تسبیح، تقدیس، تهلیل و تکبیر تنها از آن توست؛ و از آن توست آنچه دیده می‌شود و آنچه دیده نمی‌شود، و آنچه بر فراز آسمان‌های بلند و زیر زمین است، و از آن توست آخرت و دنیا.'
+        },
+        {
+          label: 'درود بر فرشتگان، پیامبر اکرم (ص) و انبیای الهی',
+          ar: 'اللَّهُمَّ صَلِّ عَلَى جَبْرَئِيلَ أَمِينِكَ عَلَى وَحْيِكَ وَ الْقَوِيِّ عَلَى أَمْرِكَ، اللَّهُمَّ صَلِّ عَلَى مِيكَائِيلَ مَلَكِ رَحْمَتِكَ، اللَّهُمَّ صَلِّ عَلَى إِسْرَافِيلَ حَامِلِ عَرْشِكَ، اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ خَاتَمِ النَّبِيِّينَ وَ سَيِّدِ الْمُرْسَلِينَ وَ عَلَى آلِهِ الطَّيِّبِينَ الطَّاهِرِينَ، اللَّهُمَّ صَلِّ عَلَى آدَمَ وَ نُوحٍ وَ إِبْرَاهِيمَ وَ إِسْمَاعِيلَ وَ إِسْحَاقَ وَ يَعْقُوبَ وَ يُوسُفَ وَ مُوسَى وَ هَارُونَ وَ دَاوُدَ وَ سُلَيْمَانَ وَ عِيسَى وَ جَمِيعِ الْأَنْبِيَاءِ وَ الْمُرْسَلِينَ.',
+          fa: 'خدایا درود فرست بر جبرئیل امین وحی تو و نیرومند در فرمانت، و درود فرست بر میکائیل فرشته رحمتت، و بر اسرافیل حامل عرشت، و درود فرست بر حضرت محمد خاتم پیامبران و سرور رسولان و بر خاندان پاک و پاکیزه‌اش، و درود فرست بر آدم، نوح، ابراهیم، اسماعیل، اسحاق، یعقوب، یوسف، موسی، هارون، داوود، سلیمان، عیسی و همه پیامبران و فرستادگان الهی.'
+        },
+        {
+          label: 'درخواست گشایش، رحمت و استجابت دعا',
+          ar: 'يَا قَاضِيَ الْحَاجَاتِ، يَا مُجِيبَ الدَّعَوَاتِ، يَا غَافِرَ الْخَطِيئَاتِ، يَا وَلِيَّ الْحَسَنَاتِ، يَا دَافِعَ الْبَلِيَّاتِ، يَا مُقِيلَ الْعَثَرَاتِ، يَا كَاشِفَ الْكُرُبَاتِ، يَا أَرْحَمَ الرَّاحِمِينَ، أَسْأَلُكَ بِأَسْمَائِكَ الْحُسْنَى وَ كَلِمَاتِكَ التَّامَّاتِ أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ وَ أَنْ تَقْضِيَ حَاجَتِي وَ تُفَرِّجَ كُرْبَتِي وَ تَرْحَمَ ضَعْفِي وَ تَغْفِرَ ذَنْبِي وَ تَرْزُقَنِي الْعَافِيَةَ فِي الدُّنْيَا وَ الْآخِرَةِ.',
+          fa: 'ای برآورنده حاجت‌ها، ای اجابت‌کننده دعاها، ای آمرزنده خطاها، ای سرپرست نیکی‌ها، ای برطرف‌کننده بلاها، ای درگذرنده از لغزش‌ها، ای گشاینده اندوه‌ها، ای مهربان‌ترین مهربانان؛ از تو به حق نام‌های نیکو و کلمات کاملت می‌خواهم که بر محمد و آل محمد درود فرستی و حاجتم را برآورده سازی، اندوهم را بگشایی، بر ناتوانی‌ام رحم کنی، گناهم را بیامرزی و عافیت دنیا و آخرت را روزی‌ام گردانی.'
+        },
+        {
+          label: 'ذکر سجده پایانی اعمال ام‌داوود',
+          isSujud: true,
+          ar: 'اللَّهُمَّ لَكَ سَجَدْتُ وَ بِكَ آمَنْتُ، فَارْحَمْ ذُلِّي وَ فَاقَتِي وَ اجْتِهَادِي وَ تَضَرُّعِي وَ مَسْكَنَتِي وَ فَقْرِي إِلَيْكَ يَا رَبِّ.',
+          fa: 'خدایا برای تو سجده کردم و به تو ایمان آوردم؛ پس به خواری، نیاز، کوشش، زاری، بیچارگی و فقر من به درگاهت رحم کن ای پروردگار من. (پس از این ذکر، در حال سجده حاجت خود را از خداوند طلب نمایید).'
+        }
+      ];
+
+      const BG_MUSIC_TRACKS = [
+        'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3',
+        'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3'
+      ];
+
+      /* ----------------------------------------------------------------------
+         ۲. وضعیت برنامه (State) و LocalStorage
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = 'amal_umm_dawud_v2';
+      const CACHE_PREFIX = 'amal_surah_v2_';
+      const memoryCache = new Map();
+
+      const DEFAULT_STATE = {
+        theme: 'day',
+        introCounts: { hamd: 0, ikhlas: 0, kursi: 0 },
+        completedSurahs: {},
+        duaCompleted: false,
+        showTranslation: true,
+        arabicSize: 1.72,
+        persianSize: 0.96,
+        bgMusicEnabled: true,
+        bgMusicTrack: 0,
+        bgMusicVolume: 0.28
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            introCounts: { ...DEFAULT_STATE.introCounts, ...(parsed.introCounts || {}) },
+            completedSurahs: { ...(parsed.completedSurahs || {}) }
+          };
+        } catch (err) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      let state = loadState();
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let activeReaderSurah = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // نادیده‌گرفتن خطای محدودیت حافظه
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         ۳. توابع کمکی DOM و تایپوگرافی و تم
+         ---------------------------------------------------------------------- */
+      const $ = (id) => document.getElementById(id);
+      const toFa = (num) => String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function applyTypography() {
+        document.documentElement.style.setProperty('--arabic-size', state.arabicSize + 'rem');
+        document.documentElement.style.setProperty('--persian-size', state.persianSize + 'rem');
+      }
+
+      const VALID_THEMES = ['day', 'night', 'burgundy', 'turquoise'];
+      function applyTheme(themeName) {
+        const safe = VALID_THEMES.includes(themeName) ? themeName : 'day';
+        state.theme = safe;
+        if (safe === 'day') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', safe);
+        }
+        document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.themeChoice === safe);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         ۴. مدیریت صوت‌ها (سوره، دعا، و موسیقی پس‌زمینه بدون تداخل)
+         ---------------------------------------------------------------------- */
+      const surahAudio = new Audio();
+      surahAudio.preload = 'none';
+      let currentAudioSurahNum = null;
+
+      const duaAudio = new Audio();
+      duaAudio.preload = 'none';
+
+      const bgAudio = new Audio();
+      bgAudio.loop = true;
+      bgAudio.preload = 'none';
+      let bgTrackLoaded = -1;
+      let userInteracted = false;
+
+      function setStatus(id, msg, isError = false) {
+        const el = $(id);
+        if (!el) return;
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        el.classList.toggle('error', isError);
+      }
+
+      function syncBgMusic() {
+        // به‌روزرسانی ظاهر دکمه‌های موسیقی
+        const hdrBtn = $('btn-header-music');
+        const setBtn = $('btn-bg-music-toggle');
+        if (hdrBtn) {
+          hdrBtn.classList.toggle('active', !!state.bgMusicEnabled);
+          $('icon-music-on').classList.toggle('hidden', !state.bgMusicEnabled);
+          $('icon-music-off').classList.toggle('hidden', !!state.bgMusicEnabled);
+        }
+        if (setBtn) {
+          setBtn.textContent = state.bgMusicEnabled ? 'روشن' : 'خاموش';
+          setBtn.className = state.bgMusicEnabled ? 'btn btn-primary' : 'btn btn-outline';
+        }
+        $('bg-music-vol').value = state.bgMusicVolume;
+        $('bg-music-track').value = String(state.bgMusicTrack || 0);
+
+        if (!userInteracted) return;
+
+        const isSpeechPlaying = (!surahAudio.paused && !surahAudio.ended) || (!duaAudio.paused && !duaAudio.ended);
+        const shouldPlay = state.bgMusicEnabled && !isSpeechPlaying;
+
+        if (shouldPlay) {
+          const idx = BG_MUSIC_TRACKS[state.bgMusicTrack] ? state.bgMusicTrack : 0;
+          if (bgTrackLoaded !== idx) {
+            bgTrackLoaded = idx;
+            bgAudio.src = BG_MUSIC_TRACKS[idx];
+          }
+          bgAudio.volume = Math.min(1, Math.max(0.05, Number(state.bgMusicVolume) || 0.28));
+          if (bgAudio.paused) {
+            bgAudio.play().then(() => {
+              setStatus('bg-music-status', '');
+            }).catch(() => {
+              setStatus('bg-music-status', 'امکان پخش موسیقی پس‌زمینه نیست (اتصال اینترنت را بررسی کنید).', true);
+            });
+          }
+        } else if (!bgAudio.paused) {
+          bgAudio.pause();
+        }
+      }
+
+      bgAudio.addEventListener('error', () => {
+        setStatus('bg-music-status', 'خطا در بارگذاری موسیقی پس‌زمینه (اتصال اینترنت را بررسی کنید).', true);
+      });
+
+      function updateSurahPlayIcon(playing) {
+        $('surah-icon-play').classList.toggle('hidden', playing);
+        $('surah-icon-pause').classList.toggle('hidden', !playing);
+      }
+
+      function updateDuaPlayIcon(playing) {
+        $('dua-icon-play').classList.toggle('hidden', playing);
+        $('dua-icon-pause').classList.toggle('hidden', !playing);
+      }
+
+      function stopSpeechAudio() {
+        if (!surahAudio.paused) surahAudio.pause();
+        if (!duaAudio.paused) duaAudio.pause();
+        updateSurahPlayIcon(false);
+        updateDuaPlayIcon(false);
+        syncBgMusic();
+      }
+
+      function loadSurahAudio(surahKey, autoPlay = false) {
+        if (surahKey === 'kursi') {
+          $('surah-audio-box').classList.add('hidden');
+          stopSpeechAudio();
+          return;
+        }
+        $('surah-audio-box').classList.remove('hidden');
+
+        if (currentAudioSurahNum !== surahKey) {
+          stopSpeechAudio();
+          currentAudioSurahNum = surahKey;
+          surahAudio.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surahKey}.mp3`;
+          surahAudio.playbackRate = parseFloat($('surah-audio-speed').value) || 1;
+          $('surah-audio-seek').value = 0;
+          $('surah-time-cur').textContent = '00:00';
+          $('surah-time-rem').textContent = '-00:00';
+          setStatus('surah-audio-status', '');
+        }
+
+        if (autoPlay) {
+          setStatus('surah-audio-status', 'در حال بارگذاری صوت...');
+          surahAudio.play().then(() => {
+            setStatus('surah-audio-status', '');
+            updateSurahPlayIcon(true);
+          }).catch(() => {
+            setStatus('surah-audio-status', 'خطا در پخش صوت. لطفاً اتصال اینترنت را بررسی کنید.', true);
+            updateSurahPlayIcon(false);
+          });
+        }
+      }
+
+      surahAudio.addEventListener('play', () => {
+        if (!duaAudio.paused) duaAudio.pause();
+        updateDuaPlayIcon(false);
+        updateSurahPlayIcon(true);
+        syncBgMusic();
+      });
+      surahAudio.addEventListener('pause', () => {
+        updateSurahPlayIcon(false);
+        syncBgMusic();
+      });
+      surahAudio.addEventListener('ended', () => {
+        updateSurahPlayIcon(false);
+        setStatus('surah-audio-status', 'قرائت سوره به پایان رسید.');
+        syncBgMusic();
+      });
+      surahAudio.addEventListener('error', () => {
+        updateSurahPlayIcon(false);
+        setStatus('surah-audio-status', 'صوت سوره در دسترس نیست (اتصال اینترنت را بررسی کنید).', true);
+        syncBgMusic();
+      });
+      surahAudio.addEventListener('timeupdate', () => {
+        if (!surahAudio.duration) return;
+        $('surah-audio-seek').value = (surahAudio.currentTime / surahAudio.duration) * 100;
+        $('surah-time-cur').textContent = formatTime(surahAudio.currentTime);
+        $('surah-time-rem').textContent = '-' + formatTime(surahAudio.duration - surahAudio.currentTime);
+      });
+
+      duaAudio.addEventListener('play', () => {
+        if (!surahAudio.paused) surahAudio.pause();
+        updateSurahPlayIcon(false);
+        updateDuaPlayIcon(true);
+        syncBgMusic();
+      });
+      duaAudio.addEventListener('pause', () => {
+        updateDuaPlayIcon(false);
+        syncBgMusic();
+      });
+      duaAudio.addEventListener('ended', () => {
+        updateDuaPlayIcon(false);
+        syncBgMusic();
+      });
+      duaAudio.addEventListener('timeupdate', () => {
+        if (!duaAudio.duration) return;
+        $('dua-audio-seek').value = (duaAudio.currentTime / duaAudio.duration) * 100;
+        $('dua-time-cur').textContent = formatTime(duaAudio.currentTime);
+        $('dua-time-rem').textContent = '-' + formatTime(duaAudio.duration - duaAudio.currentTime);
+      });
+
+      /* ----------------------------------------------------------------------
+         ۵. محاسبه و نمایش پیشرفت کلی
+         ---------------------------------------------------------------------- */
+      function updateProgressUI() {
+        const introDone = INTRO_ITEMS.filter((i) => (state.introCounts[i.id] || 0) >= i.target).length;
+        const surahsDone = SURAHS.filter((s) => state.completedSurahs[s.number]).length;
+        const duaDone = state.duaCompleted ? 1 : 0;
+
+        const total = INTRO_ITEMS.length + SURAHS.length + 1; // 48
+        const done = introDone + surahsDone + duaDone;
+        const pct = Math.round((done / total) * 100);
+
+        $('header-progress-badge').textContent = `${toFa(pct)}٪`;
+        $('header-progress-fill').style.width = `${pct}%`;
+        $('header-progress-aria').setAttribute('aria-valuenow', String(pct));
+
+        $('stat-percent').textContent = `${toFa(pct)}٪`;
+        $('stat-surahs-done').textContent = `${toFa(surahsDone)} / ۴۴`;
+        $('stat-intro-done').textContent = `${toFa(introDone)} / ۳`;
+        $('stat-dua-done').textContent = state.duaCompleted ? 'انجام شد' : 'باقی‌مانده';
+
+        const duaBtn = $('btn-dua-done');
+        if (state.duaCompleted) {
+          duaBtn.textContent = '✓ دعای ام‌داوود انجام شد';
+          duaBtn.className = 'btn btn-soft';
+        } else {
+          duaBtn.textContent = 'علامت‌گذاری دعا به‌عنوان انجام‌شده';
+          duaBtn.className = 'btn btn-primary';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         ۶. رندر بخش‌ها (مقدمات، ۴۴ سوره، دعای پایانی)
+         ---------------------------------------------------------------------- */
+      function renderIntroList() {
+        const container = $('intro-list-container');
+        const frag = document.createDocumentFragment();
+
+        INTRO_ITEMS.forEach((item) => {
+          const count = state.introCounts[item.id] || 0;
+          const isDone = count >= item.target;
+
+          const card = document.createElement('div');
+          card.className = `card intro-card${isDone ? ' completed' : ''}`;
+          card.innerHTML = `
+            <div class="intro-top">
+              <div>
+                <div class="intro-title">${item.title}</div>
+                <div class="intro-meta">${item.meta}</div>
+              </div>
+              <button class="btn btn-soft" data-action="read-intro" data-key="${item.surahKey}" type="button">متن</button>
+            </div>
+            <div class="counter-row">
+              <button class="counter-tap-btn${isDone ? ' done' : ''}" data-action="inc-intro" data-id="${item.id}" type="button">
+                <span>${isDone ? '✓ تکمیل شد' : 'ثبت ذکر'}</span>
+                <span class="counter-pill">${toFa(count)} / ${toFa(item.target)}</span>
+              </button>
+              <button class="btn btn-outline" data-action="reset-intro" data-id="${item.id}" type="button">صفر</button>
+            </div>
+          `;
+          frag.appendChild(card);
+        });
+
+        container.innerHTML = '';
+        container.appendChild(frag);
+      }
+
+      function renderSurahList() {
+        const container = $('surah-list-container');
+        const frag = document.createDocumentFragment();
+        const q = currentSearch.trim();
+
+        const filtered = SURAHS.filter((s) => {
+          const done = !!state.completedSurahs[s.number];
+          if (currentFilter === 'completed' && !done) return false;
+          if (currentFilter === 'remaining' && done) return false;
+          if (q && !s.name.includes(q) && !String(s.number).includes(q) && !toFa(s.number).includes(q)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="state-box" style="grid-column:1/-1; color:var(--text-muted);">سوره‌ای با این مشخصات یافت نشد.</div>';
+          return;
+        }
+
+        filtered.forEach((surah) => {
+          const order = SURAHS.findIndex((x) => x.number === surah.number) + 1;
+          const done = !!state.completedSurahs[surah.number];
+
+          const card = document.createElement('div');
+          card.className = `card surah-card${done ? ' completed' : ''}`;
+          card.innerHTML = `
+            <div class="surah-card-top">
+              <div class="surah-info">
+                <div class="surah-num-badge">${toFa(order)}</div>
+                <div>
+                  <div class="surah-name">${surah.name}</div>
+                  <div class="surah-meta">سوره ${toFa(surah.number)} قرآن • ${toFa(surah.ayahs)} آیه</div>
+                </div>
+              </div>
+              <button class="check-toggle${done ? ' checked' : ''}" data-action="toggle-surah" data-num="${surah.number}" type="button">
+                ${done ? '✓ انجام شد' : 'انجام نشده'}
+              </button>
+            </div>
+            <div class="surah-actions">
+              <button class="btn btn-primary" data-action="open-surah" data-num="${surah.number}" type="button">مشاهده و قرائت</button>
+              <button class="btn btn-accent" data-action="play-surah" data-num="${surah.number}" type="button">پخش صوت</button>
+            </div>
+          `;
+          frag.appendChild(card);
+        });
+
+        container.innerHTML = '';
+        container.appendChild(frag);
+      }
+
+      function renderDuaPage() {
+        const container = $('dua-paragraphs-container');
+        const frag = document.createDocumentFragment();
+
+        DUA_PARAGRAPHS.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = `dua-card${p.isSujud ? ' sujud' : ''}`;
+          card.innerHTML = `
+            <span class="dua-label">${p.label}</span>
+            <div class="arabic-text">${p.ar}</div>
+            <div class="translation-text">${p.fa}</div>
+          `;
+          frag.appendChild(card);
+        });
+
+        container.innerHTML = '';
+        container.appendChild(frag);
+      }
+
+      /* ----------------------------------------------------------------------
+         ۷. دریافت تنبل (Lazy Loading) و نمایش سوره در صفحه مطالعه
+         ---------------------------------------------------------------------- */
+      async function fetchSurahData(surahKey) {
+        if (memoryCache.has(surahKey)) return memoryCache.get(surahKey);
+
+        try {
+          const cached = localStorage.getItem(CACHE_PREFIX + surahKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            memoryCache.set(surahKey, parsed);
+            return parsed;
+          }
+        } catch (err) { /* نادیده‌گرفتن خطای کش */ }
+
+        let result;
+        if (surahKey === 'kursi') {
+          const verses = [255, 256, 257];
+          const resList = await Promise.all(
+            verses.map((v) =>
+              fetch(`https://api.alquran.cloud/v1/ayah/2:${v}/editions/quran-uthmani,fa.fooladvand`).then((r) => {
+                if (!r.ok) throw new Error('Network');
+                return r.json();
+              })
+            )
+          );
+          result = {
+            title: 'آیة‌الکرسی (سوره بقره)',
+            meta: 'آیات ۲۵۵ تا ۲۵۷ • ترجمه استاد فولادوند',
+            showBismillah: true,
+            ayahs: resList.map((r, i) => ({
+              num: verses[i],
+              ar: r.data[0].text,
+              fa: r.data[1].text
+            }))
+          };
+        } else {
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahKey}/editions/quran-uthmani,fa.fooladvand`);
+          if (!res.ok) throw new Error('Network');
+          const json = await res.json();
+          const arEd = json.data[0];
+          const faEd = json.data[1];
+          const metaObj = SURAHS.find((s) => s.number === Number(surahKey));
+
+          result = {
+            title: metaObj ? `سوره ${metaObj.name}` : `سوره ${arEd.name}`,
+            meta: `سوره شماره ${toFa(surahKey)} • ${toFa(arEd.numberOfAyahs)} آیه • ترجمه استاد فولادوند`,
+            showBismillah: Number(surahKey) !== 1 && Number(surahKey) !== 9,
+            ayahs: arEd.ayahs.map((a, i) => ({
+              num: a.numberInSurah,
+              ar: a.text,
+              fa: faEd.ayahs[i] ? faEd.ayahs[i].text : ''
+            }))
+          };
+        }
+
+        memoryCache.set(surahKey, result);
+        try {
+          localStorage.setItem(CACHE_PREFIX + surahKey, JSON.stringify(result));
+        } catch (err) { /* اگر فضا پر بود فقط در رم بماند */ }
+
+        return result;
+      }
+
+      async function openSurahReader(surahKey, autoPlay = false) {
+        activeReaderSurah = surahKey;
+        switchView('reader', false);
+
+        const metaObj = SURAHS.find((s) => s.number === Number(surahKey));
+        $('reader-title').textContent = surahKey === 'kursi' ? 'آیة‌الکرسی' : (metaObj ? `سوره ${metaObj.name}` : `سوره ${toFa(surahKey)}`);
+        $('reader-meta').textContent = 'در حال بارگذاری آیات...';
+
+        updateReaderButtons();
+        loadSurahAudio(surahKey, autoPlay);
+
+        const content = $('reader-content');
+        content.innerHTML = `
+          <div class="state-box">
+            <div class="spinner"></div>
+            <div>در حال دریافت متن عربی و ترجمه فارسی...</div>
+          </div>
+        `;
+
+        try {
+          const data = await fetchSurahData(surahKey);
+          if (activeReaderSurah !== surahKey) return;
+
+          $('reader-title').textContent = data.title;
+          $('reader-meta').textContent = data.meta;
+
+          const frag = document.createDocumentFragment();
+          if (data.showBismillah) {
+            const bism = document.createElement('div');
+            bism.className = 'surah-bismillah';
+            bism.textContent = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+            frag.appendChild(bism);
+          }
+
+          const list = document.createElement('div');
+          list.className = 'ayah-list';
+
+          data.ayahs.forEach((a) => {
+            const item = document.createElement('article');
+            item.className = 'ayah-item';
+
+            const arDiv = document.createElement('div');
+            arDiv.className = 'arabic-text';
+            arDiv.innerHTML = `${a.ar} <span class="ayah-num">${toFa(a.num)}</span>`;
+            item.appendChild(arDiv);
+
+            const faDiv = document.createElement('div');
+            faDiv.className = `translation-text${state.showTranslation ? '' : ' hidden'}`;
+            faDiv.textContent = a.fa;
+            item.appendChild(faDiv);
+
+            list.appendChild(item);
+          });
+
+          frag.appendChild(list);
+          content.innerHTML = '';
+          content.appendChild(frag);
+        } catch (err) {
+          content.innerHTML = `
+            <div class="state-box">
+              <div style="font-weight:700; color:var(--danger); margin-bottom:0.4rem;">عدم دسترسی به متن سوره</div>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1rem;">
+                برای دریافت اولیه متن و ترجمه، اتصال به اینترنت لازم است. پس از یک‌بار بارگذاری، سوره در حافظه دستگاه ذخیره می‌شود.
+              </p>
+              <button id="btn-retry-surah" class="btn btn-primary" type="button">تلاش مجدد</button>
+            </div>
+          `;
+          $('btn-retry-surah').addEventListener('click', () => openSurahReader(surahKey, false));
+        }
+      }
+
+      function updateReaderButtons() {
+        const idx = SURAHS.findIndex((s) => s.number === Number(activeReaderSurah));
+        const doneBtn = $('btn-reader-done');
+        const prevBtn = $('btn-prev-surah');
+        const nextBtn = $('btn-next-surah');
+
+        if (idx === -1) {
+          doneBtn.classList.add('hidden');
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          return;
+        }
+
+        doneBtn.classList.remove('hidden');
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+
+        const done = !!state.completedSurahs[activeReaderSurah];
+        doneBtn.textContent = done ? '✓ انجام شد (لغو)' : 'علامت‌گذاری به‌عنوان انجام‌شده';
+        doneBtn.className = done ? 'btn btn-primary' : 'btn btn-soft';
+
+        prevBtn.disabled = idx === 0;
+        prevBtn.style.opacity = idx === 0 ? '0.45' : '1';
+        nextBtn.textContent = idx === SURAHS.length - 1 ? 'رفتن به دعای پایانی ←' : 'سوره بعدی ←';
+      }
+
+      /* ----------------------------------------------------------------------
+         ۸. ناوبری بین نماها
+         ---------------------------------------------------------------------- */
+      function switchView(viewName, stopAudio = true) {
+        if (stopAudio) stopSpeechAudio();
+
+        ['guide', 'surahs', 'reader', 'dua', 'progress'].forEach((v) => {
+          $(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        });
+
+        const activeTab = viewName === 'reader' ? 'surahs' : viewName;
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.view === activeTab);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      /* ----------------------------------------------------------------------
+         ۹. ثبت رویدادها (Event Delegation و کنترل‌های تعاملی)
+         ---------------------------------------------------------------------- */
+      // دکمه شروع اعمال: ورود فوری و قطعی به محیط اصلی
+      $('btn-start-app').addEventListener('click', () => {
+        const splash = $('splash-screen');
+        splash.classList.add('fade-out');
+        setTimeout(() => splash.classList.add('hidden'), 360);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        try {
+          userInteracted = true;
+          syncBgMusic();
+        } catch (err) {
+          // خطای احتمالی صوت هرگز مانع ورود نمی‌شود
+        }
+      });
+
+      // ناوبری پایین
+      document.querySelector('.bottom-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.nav-btn');
+        if (!btn) return;
+        switchView(btn.dataset.view, true);
+      });
+
+      // انتخاب تم رنگی و تغییر اندازه فونت در تمام صفحات
+      document.addEventListener('click', (e) => {
+        const themeBtn = e.target.closest('[data-theme-choice]');
+        if (themeBtn) {
+          applyTheme(themeBtn.dataset.themeChoice);
+          saveState();
+          return;
+        }
+
+        const fontBtn = e.target.closest('[data-font]');
+        if (fontBtn) {
+          const act = fontBtn.dataset.font;
+          if (act === 'ar-inc') state.arabicSize = Math.min(2.6, +(state.arabicSize + 0.14).toFixed(2));
+          if (act === 'ar-dec') state.arabicSize = Math.max(1.2, +(state.arabicSize - 0.14).toFixed(2));
+          if (act === 'fa-inc') state.persianSize = Math.min(1.4, +(state.persianSize + 0.08).toFixed(2));
+          if (act === 'fa-dec') state.persianSize = Math.max(0.78, +(state.persianSize - 0.08).toFixed(2));
+          applyTypography();
+          saveState();
+        }
+      });
+
+      // کنترل موسیقی پس‌زمینه (هدر و تنظیمات)
+      function toggleBgMusic() {
+        userInteracted = true;
+        state.bgMusicEnabled = !state.bgMusicEnabled;
+        saveState();
+        syncBgMusic();
+      }
+
+      $('btn-header-music').addEventListener('click', toggleBgMusic);
+      $('btn-bg-music-toggle').addEventListener('click', toggleBgMusic);
+
+      $('bg-music-vol').addEventListener('input', (e) => {
+        userInteracted = true;
+        state.bgMusicVolume = parseFloat(e.target.value) || 0.28;
+        bgAudio.volume = state.bgMusicVolume;
+        saveState();
+      });
+
+      $('bg-music-track').addEventListener('change', (e) => {
+        userInteracted = true;
+        state.bgMusicTrack = Number(e.target.value) || 0;
+        saveState();
+        syncBgMusic();
+      });
+
+      // رویدادهای مقدمات (تسبیح دیجیتال)
+      $('intro-list-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const act = btn.dataset.action;
+
+        if (act === 'inc-intro') {
+          const id = btn.dataset.id;
+          const item = INTRO_ITEMS.find((x) => x.id === id);
+          if (item && (state.introCounts[id] || 0) < item.target) {
+            state.introCounts[id] = (state.introCounts[id] || 0) + 1;
+            saveState();
+            renderIntroList();
+            updateProgressUI();
+          }
+        } else if (act === 'reset-intro') {
+          state.introCounts[btn.dataset.id] = 0;
+          saveState();
+          renderIntroList();
+          updateProgressUI();
+        } else if (act === 'read-intro') {
+          openSurahReader(btn.dataset.key, false);
+        }
+      });
+
+      // جست‌وجو و فیلتر سوره‌ها
+      $('surah-search-input').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderSurahList();
+      });
+
+      $('surah-filter-bar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        currentFilter = chip.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderSurahList();
+      });
+
+      // کارت‌های سوره‌ها
+      $('surah-list-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const act = btn.dataset.action;
+        const num = Number(btn.dataset.num);
+
+        if (act === 'toggle-surah') {
+          state.completedSurahs[num] = !state.completedSurahs[num];
+          saveState();
+          renderSurahList();
+          updateProgressUI();
+        } else if (act === 'open-surah') {
+          openSurahReader(num, false);
+        } else if (act === 'play-surah') {
+          openSurahReader(num, true);
+        }
+      });
+
+      // کنترل‌های صفحه مطالعه سوره
+      $('btn-back-to-surahs').addEventListener('click', () => switchView('surahs', true));
+      $('btn-footer-back').addEventListener('click', () => switchView('surahs', true));
+
+      $('btn-reader-done').addEventListener('click', () => {
+        const num = Number(activeReaderSurah);
+        if (!num) return;
+        state.completedSurahs[num] = !state.completedSurahs[num];
+        saveState();
+        updateReaderButtons();
+        renderSurahList();
+        updateProgressUI();
+      });
+
+      $('btn-prev-surah').addEventListener('click', () => {
+        const idx = SURAHS.findIndex((s) => s.number === Number(activeReaderSurah));
+        if (idx > 0) openSurahReader(SURAHS[idx - 1].number, false);
+      });
+
+      $('btn-next-surah').addEventListener('click', () => {
+        const idx = SURAHS.findIndex((s) => s.number === Number(activeReaderSurah));
+        if (idx === -1) return;
+        if (idx === SURAHS.length - 1) {
+          switchView('dua', true);
+        } else {
+          openSurahReader(SURAHS[idx + 1].number, false);
+        }
+      });
+
+      $('btn-toggle-trans').addEventListener('click', () => {
+        state.showTranslation = !state.showTranslation;
+        saveState();
+        $('btn-toggle-trans').textContent = state.showTranslation ? 'مخفی‌کردن ترجمه' : 'نمایش ترجمه';
+        document.querySelectorAll('#reader-content .translation-text').forEach((el) => {
+          el.classList.toggle('hidden', !state.showTranslation);
+        });
+      });
+
+      // کنترل‌های پخش‌کننده صوتی سوره
+      $('btn-surah-play').addEventListener('click', () => {
+        if (surahAudio.paused) {
+          setStatus('surah-audio-status', 'در حال اتصال به صوت...');
+          surahAudio.play().then(() => {
+            setStatus('surah-audio-status', '');
+          }).catch(() => {
+            setStatus('surah-audio-status', 'خطا در پخش صوت. اتصال اینترنت را بررسی کنید.', true);
+          });
+        } else {
+          surahAudio.pause();
+        }
+      });
+
+      $('btn-surah-back10').addEventListener('click', () => {
+        surahAudio.currentTime = Math.max(0, surahAudio.currentTime - 10);
+      });
+
+      $('btn-surah-fwd10').addEventListener('click', () => {
+        if (surahAudio.duration) {
+          surahAudio.currentTime = Math.min(surahAudio.duration, surahAudio.currentTime + 10);
+        }
+      });
+
+      $('surah-audio-seek').addEventListener('input', (e) => {
+        if (surahAudio.duration) {
+          surahAudio.currentTime = (parseFloat(e.target.value) / 100) * surahAudio.duration;
+        }
+      });
+
+      $('surah-audio-speed').addEventListener('change', (e) => {
+        surahAudio.playbackRate = parseFloat(e.target.value) || 1;
+      });
+
+      // دعای پایانی و پخش‌کننده محلی آن
+      $('btn-dua-done').addEventListener('click', () => {
+        state.duaCompleted = !state.duaCompleted;
+        saveState();
+        updateProgressUI();
+      });
+
+      $('dua-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopSpeechAudio();
+        duaAudio.src = URL.createObjectURL(file);
+        duaAudio.playbackRate = parseFloat($('dua-audio-speed').value) || 1;
+        $('dua-player-controls').classList.remove('hidden');
+        setStatus('dua-audio-status', `فایل انتخاب‌شده: ${file.name}`);
+        duaAudio.play().catch(() => {});
+      });
+
+      $('btn-dua-play').addEventListener('click', () => {
+        if (duaAudio.paused) {
+          duaAudio.play().catch(() => {});
+        } else {
+          duaAudio.pause();
+        }
+      });
+
+      $('dua-audio-seek').addEventListener('input', (e) => {
+        if (duaAudio.duration) {
+          duaAudio.currentTime = (parseFloat(e.target.value) / 100) * duaAudio.duration;
+        }
+      });
+
+      $('dua-audio-speed').addEventListener('change', (e) => {
+        duaAudio.playbackRate = parseFloat(e.target.value) || 1;
+      });
+
+      // مودال شروع مجدد
+      $('btn-open-reset').addEventListener('click', () => $('reset-modal').classList.remove('hidden'));
+      $('btn-cancel-reset').addEventListener('click', () => $('reset-modal').classList.add('hidden'));
+      $('btn-confirm-reset').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        applyTheme(state.theme);
+        applyTypography();
+        renderIntroList();
+        renderSurahList();
+        updateProgressUI();
+        syncBgMusic();
+        $('reset-modal').classList.add('hidden');
+      });
+
+      /* ----------------------------------------------------------------------
+         ۱۰. راه‌اندازی اولیه
+         ---------------------------------------------------------------------- */
+      applyTheme(state.theme);
+      applyTypography();
+      $('btn-toggle-trans').textContent = state.showTranslation ? 'مخفی‌کردن ترجمه' : 'نمایش ترجمه';
+      renderIntroList();
+      renderSurahList();
+      renderDuaPage();
+      updateProgressUI();
+      syncBgMusic();
+    })();
+  </script>
+</body>
+</html>
